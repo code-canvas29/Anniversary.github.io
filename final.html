@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate of My Heart ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle, #2b0000, #140000);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #f5d0d6;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            color: #ff8fa3;
+            font-size: 18px;
+            animation: floatUp 8s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart:nth-child(2) { left: 25%; animation-delay: 3s; }
+        .heart:nth-child(3) { left: 50%; animation-delay: 5s; }
+        .heart:nth-child(4) { left: 75%; animation-delay: 2s; }
+        .heart:nth-child(5) { left: 90%; animation-delay: 6s; }
+        .heart:nth-child(6) { left: 15%; animation-delay: 4s; }
+        .heart:nth-child(7) { left: 35%; animation-delay: 7s; }
+        .heart:nth-child(8) { left: 65%; animation-delay: 2.5s; }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Animation Overlay */
+        .animation-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #2b0000, #140000);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeOutOverlay 4s ease forwards;
+            pointer-events: none;
+        }
+
+        @keyframes fadeOutOverlay {
+            0% {
+                opacity: 1;
+                visibility: visible;
+            }
+            70% {
+                opacity: 1;
+                visibility: visible;
+            }
+            100% {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .animation-content {
+            text-align: center;
+            animation: contentScale 4s ease forwards;
+        }
+
+        @keyframes contentScale {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            20% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            80% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .question-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #ffd9e2;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px #ff8fa3;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 3px solid #ff8fa3;
+            width: 0;
+            animation: typing 2.5s steps(40) forwards,
+                       blinkCursor 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blinkCursor {
+            from, to { border-color: transparent; }
+            50% { border-color: #ff8fa3; }
+        }
+
+        .question-sub {
+            font-size: 1.2rem;
+            color: #f5b6c1;
+            opacity: 0;
+            animation: fadeIn 1s ease 2s forwards;
+            letter-spacing: 2px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Content - Initially hidden, appears after animation */
+        .main-content {
+            opacity: 0;
+            animation: showContent 1s ease 3.5s forwards;
+        }
+
+        @keyframes showContent {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animated Couple Video Container */
+        .video-container {
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 25px;
+            overflow: hidden;
+            border: 4px solid #ff8fa3;
+            box-shadow: 0 0 40px rgba(255, 143, 163, 0.6);
+            animation: rotateGlow 4s infinite alternate;
+            background: #000;
+        }
+
+        @keyframes rotateGlow {
+            from {
+                box-shadow: 0 0 30px rgba(255, 143, 163, 0.4);
+                border-color: #ff8fa3;
+            }
+            to {
+                box-shadow: 0 0 60px rgba(255, 143, 163, 0.9);
+                border-color: #ffb6c1;
+                transform: scale(1.02);
+            }
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Glowing effect around video */
+        .glow-effect {
+            position: relative;
+            width: fit-content;
+            margin: 0 auto;
+        }
+
+        .glow-effect::after {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,143,163,0.3) 0%, transparent 70%);
+            z-index: -1;
+            animation: glowPulse 3s infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+
+        /* Certificate Box */
+        .certificate-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 3px solid #ff8fa3;
+            border-radius: 35px;
+            padding: 30px 25px;
+            box-shadow: 0 30px 70px rgba(255, 143, 163, 0.3);
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+            animation: borderGlow 3s infinite alternate;
+        }
+
+        /* Decorative corners */
+        .certificate-box::before,
+        .certificate-box::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 2px solid #ff8fa3;
+            border-radius: 15px;
+            opacity: 0.3;
+        }
+
+        .certificate-box::before {
+            top: 15px;
+            left: 15px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .certificate-box::after {
+            bottom: 15px;
+            right: 15px;
+            border-left: none;
+            border-top: none;
+        }
+
+        @keyframes borderGlow {
+            from {
+                box-shadow: 0 30px 70px rgba(255, 143, 163, 0.3);
+                border-color: #ff8fa3;
+            }
+            to {
+                box-shadow: 0 40px 90px rgba(255, 143, 163, 0.6);
+                border-color: #ffb6c1;
+            }
+        }
+
+        /* Certificate Title */
+        .certificate-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: #ffd9e2;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px #ff8fa3;
+            animation: titleGlow 2s infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from {
+                text-shadow: 0 0 20px rgba(255, 143, 163, 0.5);
+            }
+            to {
+                text-shadow: 0 0 40px rgba(255, 143, 163, 0.8), 0 0 60px rgba(255, 143, 163, 0.5);
+            }
+        }
+
+        /* Subtitle */
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #f5b6c1;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            animation: slideInRight 1s ease;
+        }
+
+        /* Owner Text */
+        .owner-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: #ffffff;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            }
+            50% {
+                transform: scale(1.05);
+                text-shadow: 0 0 40px rgba(255, 255, 255, 0.8);
+            }
+        }
+
+        /* Presented Text Box */
+        .presented-box {
+            background: rgba(255, 143, 163, 0.15);
+            border-left: 4px solid #ff8fa3;
+            border-right: 4px solid #ff8fa3;
+            border-radius: 25px;
+            padding: 20px 20px;
+            margin: 20px 0;
+            animation: fadeInUp 1.2s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .presented-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #f8d7da;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .presented-text span {
+            color: #ff8fa3;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* I Love You Text */
+        .love-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: #ffd9e2;
+            margin: 15px 0 10px;
+            animation: heartbeat 1.5s infinite;
+            text-shadow: 0 0 30px #ff8fa3;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Decorative Line */
+        .decorative-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .line {
+            height: 2px;
+            width: 70px;
+            background: linear-gradient(90deg, transparent, #ff8fa3, transparent);
+        }
+
+        .line-heart {
+            font-size: 1.5rem;
+            color: #ff8fa3;
+            animation: spin 4s infinite;
+        }
+
+        @keyframes spin {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Back to Home Button */
+        .home-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            border: 2px solid #ff8fa3;
+            background: #ff8fa3;
+            color: #2b0000;
+            text-decoration: none;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            border-radius: 60px;
+            transition: 0.4s;
+            font-weight: 600;
+            box-shadow: 0 0 30px rgba(255, 143, 163, 0.6);
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            margin-top: 15px;
+            border: none;
+            animation: buttonPulse 2s infinite;
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% {
+                box-shadow: 0 0 30px rgba(255, 143, 163, 0.6);
+            }
+            50% {
+                box-shadow: 0 0 50px rgba(255, 143, 163, 0.9);
+            }
+        }
+
+        .home-btn:hover {
+            background: transparent;
+            color: #ffd9e2;
+            transform: scale(1.1);
+            box-shadow: 0 0 60px #ff8fa3;
+            border: 2px solid #ff8fa3;
+        }
+
+        /* Animations */
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .video-container {
+                width: 220px;
+                height: 220px;
+            }
+
+            .certificate-box {
+                padding: 25px 20px;
+            }
+
+            .certificate-title {
+                font-size: 2.2rem;
+            }
+
+            .subtitle {
+                font-size: 1.5rem;
+            }
+
+            .owner-text {
+                font-size: 2.2rem;
+            }
+
+            .presented-text {
+                font-size: 1rem;
+            }
+
+            .love-text {
+                font-size: 2rem;
+            }
+
+            .home-btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+
+            .question-text {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .video-container {
+                width: 180px;
+                height: 180px;
+            }
+
+            .certificate-title {
+                font-size: 1.8rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .owner-text {
+                font-size: 1.8rem;
+            }
+
+            .presented-box {
+                padding: 15px 12px;
+            }
+
+            .presented-text {
+                font-size: 0.9rem;
+            }
+
+            .presented-text span {
+                font-size: 1rem;
+            }
+
+            .decorative-line .line {
+                width: 40px;
+            }
+
+            .question-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Hearts -->
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+
+    <!-- Animation Overlay -->
+    <div class="animation-overlay">
+        <div class="animation-content">
+            <div class="question-text">What is the meaning of this sentence?</div>
+            <div class="question-sub">✨ A message from my heart ✨</div>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <!-- Main Content (Appears after animation) -->
+        <div class="main-content">
+            <!-- Animated Couple Video -->
+            <div class="glow-effect">
+                <div class="video-container">
+                    <!-- <video autoplay loop muted playsinline>
+                        <img src="https://assets.mixkit.co/active_storage/preview/mixkit-romantic-couple-in-love-4827-1080x1080.mp4" type="video/mp4"> -->
+                        <!-- Fallback if video doesn't load -->
+                        <img src="https://www.gifcen.com/wp-content/uploads/2023/07/hug-gif-5.gif" alt="Romantic Couple" style="width:100%; height:100%; object-fit:cover;">
+                    </video>
+                </div>
+            </div>
+
+            <!-- Certificate Box -->
+            <div class="certificate-box">
+                
+                <!-- Certificate Title -->
+                <div class="certificate-title">
+                    Certificate of My Heart
+                </div>
+
+                <!-- Decorative Line -->
+                <div class="decorative-line">
+                    <div class="line"></div>
+                    <div class="line-heart">❤️</div>
+                    <div class="line"></div>
+                </div>
+
+                <!-- Subtitle -->
+                <div class="subtitle">
+                    The Owner of My
+                </div>
+
+                <!-- Owner Text (Animated) -->
+                <div class="owner-text">
+                    World
+                </div>
+
+                <!-- Presented Text Box -->
+                <div class="presented-box">
+                    <div class="presented-text">
+                        <span>Presented to You</span>, for stealing my heart 
+                        and making every second of my existence a beautiful dream.
+                    </div>
+                </div>
+
+                <!-- I Love You Text -->
+                <div class="love-text">
+                    I Love You! ❤️
+                </div>
+
+                <!-- Decorative Line Bottom -->
+                <div class="decorative-line">
+                    <div class="line"></div>
+                    <div class="line-heart">❤️</div>
+                    <div class="line"></div>
+                </div>
+            </div>
+
+            <!-- Back to Home Button -->
+            <button class="home-btn" onclick="goToHomePage()">
+                BACK TO BEGINNING ❤️
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function goToHomePage() {
+            // Redirect to first page (index.html)
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>

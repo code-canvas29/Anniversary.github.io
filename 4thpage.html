@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Letter for You ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle, #2b0000, #140000);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #f5d0d6;
+            padding: 30px 20px;
+        }
+
+        .letter-container {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid #ff8fa3;
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 50px rgba(255, 143, 163, 0.3);
+            position: relative;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .letter-container::before {
+            content: '❤️';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 30px;
+            opacity: 0.3;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .letter-container::after {
+            content: '❤️';
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 30px;
+            opacity: 0.3;
+            animation: heartbeat 1.5s infinite reverse;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .date {
+            text-align: right;
+            font-size: 1rem;
+            opacity: 0.7;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: #ffd9e2;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 0 0 20px #ff8fa3;
+            animation: fadeIn 1s ease;
+        }
+
+        .letter-content {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            text-align: justify;
+            min-height: 350px;
+        }
+
+        .typed-text {
+            font-family: 'Poppins', sans-serif;
+            color: #f5d0d6;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .typed-text::after {
+            content: '|';
+            animation: blink 1s infinite;
+            color: #ff8fa3;
+            font-weight: bold;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            text-align: right;
+            color: #ff8fa3;
+            margin-top: 20px;
+            font-style: italic;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .signature.show {
+            opacity: 1;
+        }
+
+        /* Button Container - Centered */
+        .button-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        /* One Last Thing Button */
+        .last-btn {
+            display: inline-block;
+            padding: 18px 45px;
+            border: 2px solid #ff8fa3;
+            background: #ff8fa3;
+            color: #2b0000;
+            text-decoration: none;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            border-radius: 50px;
+            transition: 0.4s;
+            font-weight: 600;
+            box-shadow: 0 0 25px rgba(255, 143, 163, 0.6);
+            cursor: pointer;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .last-btn:hover {
+            background: transparent;
+            color: #ffd9e2;
+            transform: scale(1.1);
+            box-shadow: 0 0 40px #ff8fa3;
+            border: 2px solid #ff8fa3;
+        }
+
+        .last-btn.hidden {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Auto-scroll smooth behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (max-width: 768px) {
+            .letter-container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .letter-content {
+                font-size: 1rem;
+                min-height: 400px;
+            }
+
+            .signature {
+                font-size: 1.2rem;
+            }
+
+            .last-btn {
+                padding: 15px 35px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="letter-container">
+        <div class="date">  March 2026</div>
+        <h1>My Love Letter</h1>
+        
+        <div class="letter-content">
+            <div id="typedText" class="typed-text"></div>
+        </div>
+        
+        <div id="signature" class="signature">My Love ❤️</div>
+        
+        <div class="button-container">
+            <button id="lastBtn" class="last-btn hidden" onclick="openNewPage()">ONE LAST THING ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        // Full letter content
+        const fullText = `My Dearest,
+
+Four years with you… and it still feels like the most beautiful dream of my life. From the very first day we met, you brought love, happiness, and meaning into my world in ways I never imagined.
+
+These years weren’t perfect. We fought. We argued. We misunderstood each other. Sometimes we hurt each other too. But even in our worst moments, we never walked away. No matter how hard things got, we always chose to stay… we always chose each other.
+
+And that’s what makes our love so real.
+
+I still remember how nervous we were in the beginning, how slowly our hearts connected. The late-night talks, the laughter, the quiet comforting moments — every memory with you is precious to me.
+
+You are my best friend, my love, my safe place. You’ve seen every side of me, and you still hold my hand. Your love gives me strength, and your presence gives me peace.
+
+I promise to keep choosing you, through every season of life.
+We didn’t leave each other in these four years… and we never will.
+
+Because loving you isn’t just a part of my life…
+it is my life.
+
+You are my today, my tomorrow, and my always.
+
+Forever yours,`;
+
+        // Typing effect variables
+        let i = 0;
+        const speed = 30; // Typing speed in milliseconds
+        const typedTextElement = document.getElementById('typedText');
+        const signatureElement = document.getElementById('signature');
+        const lastBtnElement = document.getElementById('lastBtn');
+        const container = document.querySelector('.letter-container');
+
+        function typeWriter() {
+            if (i < fullText.length) {
+                typedTextElement.innerHTML = fullText.substring(0, i + 1);
+                i++;
+                
+                // Auto-scroll to bottom as text types
+                window.scrollTo({
+                    top: document.body.scrollHeight,
+                    behavior: 'smooth'
+                });
+                
+                setTimeout(typeWriter, speed);
+            } else {
+                // Typing complete - show signature and button
+                signatureElement.classList.add('show');
+                lastBtnElement.classList.remove('hidden');
+                
+                // Remove cursor after typing is complete
+                typedTextElement.classList.remove('typed-text');
+                
+                // Final scroll to show the button
+                setTimeout(() => {
+                    window.scrollTo({
+                        top: document.body.scrollHeight,
+                        behavior: 'smooth'
+                    });
+                }, 100);
+            }
+        }
+
+        // Start typing effect when page loads
+        window.onload = function() {
+            typeWriter();
+            
+            // Initial scroll to top
+            window.scrollTo(0, 0);
+        };
+
+        // Function to open next page
+        function openNewPage() {
+            window.location.href = "5thpage.html"; // Change this to your next page
+        }
+    </script>
+</body>
+</html>

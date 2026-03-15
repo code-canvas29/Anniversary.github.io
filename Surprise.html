@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You Hold the Key ❤️</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle, #2b0000, #140000);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #f5d0d6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 1.5s ease;
+        }
+
+        /* Step Text */
+        .step {
+            font-size: 14px;
+            letter-spacing: 4px;
+            opacity: 0.7;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            color: #e8b4c4;
+        }
+
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* Message Box - Now contains heading */
+        .message-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid #ff8fa3;
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 50px rgba(255, 143, 163, 0.2);
+            margin: 20px 0 30px;
+            position: relative;
+        }
+
+        /* Decorative corners */
+        .message-box::before,
+        .message-box::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border: 2px solid #ff8fa3;
+            border-radius: 15px;
+            opacity: 0.3;
+        }
+
+        .message-box::before {
+            top: 15px;
+            left: 15px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .message-box::after {
+            bottom: 15px;
+            right: 15px;
+            border-left: none;
+            border-top: none;
+        }
+
+        /* Main Heading - Inside box */
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ffd9e2;
+            text-shadow: 0 0 20px rgba(255, 143, 163, 0.5);
+            line-height: 1.3;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px rgba(255, 143, 163, 0.5);
+            }
+
+            to {
+                text-shadow: 0 0 40px rgba(255, 143, 163, 0.8), 0 0 60px rgba(255, 143, 163, 0.5);
+            }
+        }
+
+        /* Heart Icon - Inside box */
+        .heart-large {
+            font-size: 4rem;
+            margin: 15px 0;
+            animation: heartbeat 1.5s infinite;
+            filter: drop-shadow(0 0 20px #ff8fa3);
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* Message text inside box */
+        .message-text {
+            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            color: #ffd9e2;
+            margin-top: 15px;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .message-text span {
+            color: #ff8fa3;
+            font-weight: bold;
+            font-size: 1.6rem;
+        }
+
+        /* Unlock Button - Outside box */
+        .unlock-btn {
+            display: inline-block;
+            padding: 18px 45px;
+            border: 2px solid #ff8fa3;
+            background: #ff8fa3;
+            color: #2b0000;
+            text-decoration: none;
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            border-radius: 60px;
+            transition: 0.4s;
+            font-weight: 600;
+            box-shadow: 0 0 30px rgba(255, 143, 163, 0.7);
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            margin-top: 20px;
+            width: 100%;
+            max-width: 400px;
+            border: none;
+            animation: buttonPulse 2s infinite;
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% {
+                box-shadow: 0 0 30px rgba(255, 143, 163, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 50px rgba(255, 143, 163, 1);
+            }
+        }
+
+        .unlock-btn:hover {
+            background: transparent;
+            color: #ffd9e2;
+            transform: scale(1.1);
+            box-shadow: 0 0 60px #ff8fa3;
+            border: 2px solid #ff8fa3;
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            color: #ff8fa3;
+            font-size: 18px;
+            animation: floatUp 8s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart:nth-child(2) { left: 25%; animation-delay: 3s; }
+        .heart:nth-child(3) { left: 50%; animation-delay: 5s; }
+        .heart:nth-child(4) { left: 75%; animation-delay: 2s; }
+        .heart:nth-child(5) { left: 90%; animation-delay: 6s; }
+        .heart:nth-child(6) { left: 15%; animation-delay: 4s; }
+        .heart:nth-child(7) { left: 35%; animation-delay: 1.5s; }
+        .heart:nth-child(8) { left: 65%; animation-delay: 5.5s; }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Decorative line */
+        .decorative-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .line {
+            height: 2px;
+            width: 60px;
+            background: linear-gradient(90deg, transparent, #ff8fa3, transparent);
+        }
+
+        .line-heart {
+            font-size: 1.2rem;
+            color: #ff8fa3;
+            animation: spin 4s infinite;
+        }
+
+        @keyframes spin {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+/* 
+            .key-icon {
+                font-size: 3rem;
+            } */
+
+            .heart-large {
+                font-size: 3.5rem;
+            }
+
+            .message-text {
+                font-size: 1.2rem;
+            }
+
+            .message-text span {
+                font-size: 1.4rem;
+            }
+
+            .unlock-btn {
+                padding: 15px 35px;
+                font-size: 1.1rem;
+            }
+
+            .message-box {
+                padding: 30px 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            /* .key-icon {
+                font-size: 2.5rem;
+            } */
+
+            .heart-large {
+                font-size: 3rem;
+            }
+
+            .message-box {
+                padding: 25px 20px;
+            }
+
+            .decorative-line .line {
+                width: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Hearts - More hearts -->
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+
+    <div class="container">
+        <div class="step">Step IV: The Love Quiz</div>
+
+        <!-- Key Icon Animation (Above box) -->
+        <!-- <div class="key-icon">🔑</div> -->
+
+        <!-- Message Box containing heading and heart -->
+        <div class="message-box">
+            
+            <!-- Decorative line top -->
+            <div class="decorative-line">
+                <div class="line"></div>
+                <div class="line-heart">❤️</div>
+                <div class="line"></div>
+            </div>
+
+            <!-- Main Heading - Inside box -->
+            <h1>You hold the key<br>to my heart!</h1>
+
+            <!-- Large Heart - Inside box -->
+            <div class="heart-large">❤️</div>
+
+            <!-- Message text - Inside box -->
+            <div class="message-text">
+                You've unlocked a <span>special surprise</span>
+            </div>
+
+            <!-- Decorative line bottom -->
+            <div class="decorative-line">
+                <div class="line"></div>
+                <div class="line-heart">❤️</div>
+                <div class="line"></div>
+            </div>
+        </div>
+
+        <!-- Unlock Surprize Button - Outside box (neeche) -->
+        <button class="unlock-btn" onclick="unlockSurprise()">
+            UNLOCK SURPRIZE ❤️
+        </button>
+    </div>
+
+    <script>
+        function unlockSurprise() {
+            // Change this to your final surprise page (certificate page)
+            window.location.href = "final.html"; // Opens certificate page
+        }
+    </script>
+</body>
+
+</html>

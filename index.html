@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+
+<!-- Google Fonts (Upgraded Romantic Fonts) -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    font-family:'Poppins', sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background: radial-gradient(circle, #210505, rgb(17, 6, 6));
+    color:#f8d7da;
+    overflow:hidden;
+}
+
+/* Main Container */
+.container{
+    width:90%;
+    max-width:700px;
+    padding:20px;
+    animation: fadeIn 2s ease;
+}
+
+/* Video Styling */
+.video-box{
+    width:100%;
+    max-width:420px;
+    margin:0 auto 20px;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+
+.video-box img{
+    width:100%;
+    height:auto;
+    display:block;
+}
+
+/* Small Text - Elegant */
+.story{
+    font-family:'Poppins', sans-serif;
+    font-size:13px;
+    letter-spacing:4px;
+    margin-bottom:12px;
+    opacity:0.75;
+    color:#e8b4c4;
+    text-transform: uppercase;
+}
+
+/* Main Heading - Romantic Script */
+h1{
+    font-family:'Great Vibes', cursive;
+    font-size:4rem;
+    color:#f5b6c1;
+    margin:10px 0;
+    letter-spacing:2px;
+    text-shadow: 
+        0 0 10px rgba(245,182,193,0.5),
+        0 0 20px rgba(255,105,135,0.4),
+        0 0 40px rgba(255,105,135,0.2);
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+/* Sub Heading - Premium Look */
+.love-text{
+    font-family:'Dancing Script', cursive;
+    font-size:2.2rem;
+    font-weight:500;
+    color:#ffffff;
+    margin-bottom:22px;
+    letter-spacing:3px;
+    text-shadow: 0 0 8px rgba(255,255,255,0.4);
+}
+
+/* Description - Romantic Style */
+.desc{
+    font-family:'Dancing Script', cursive;
+    font-size:1.4rem;
+    opacity:0.9;
+    margin-bottom:40px;
+    color:#f8d7da;
+    letter-spacing:1px;
+}
+
+/* Button Container */
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Stylish Button - Main Gift Button */
+.gift-btn {
+    display: inline-block;
+    padding: 15px 40px;
+    border: 2px solid #ff8fa3;
+    background: #ff8fa3;
+    color: #2b0000;
+    text-decoration: none;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    border-radius: 50px;
+    transition: 0.4s;
+    font-weight: 500;
+    box-shadow: 0 0 20px rgba(255, 143, 163, 0.5);
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+
+.gift-btn:hover {
+    background: transparent;
+    color: #ffd9e2;
+    transform: scale(1.08);
+    box-shadow: 0 0 30px #ff8fa3;
+}
+
+/* Secondary Button - Optional (like Back button if needed) */
+.secondary-btn {
+    display: inline-block;
+    padding: 15px 35px;
+    border: 2px solid #ff8fa3;
+    background: transparent;
+    color: #ffd9e2;
+    text-decoration: none;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    border-radius: 50px;
+    transition: 0.4s;
+    font-weight: 500;
+}
+
+.secondary-btn:hover {
+    background: #ff8fa3;
+    color: #2b0000;
+    transform: scale(1.05);
+    box-shadow: 0 0 30px #ff8fa3;
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    bottom:-20px;
+    color:#ff8fa3;
+    font-size:18px;
+    animation: floatUp 6s linear infinite;
+}
+
+.heart:nth-child(1){ left:10%; animation-delay:0s;}
+.heart:nth-child(2){ left:25%; animation-delay:2s;}
+.heart:nth-child(3){ left:50%; animation-delay:4s;}
+.heart:nth-child(4){ left:75%; animation-delay:1s;}
+.heart:nth-child(5){ left:90%; animation-delay:3s;}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0);
+        opacity:0;
+    }
+    50%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-100vh);
+        opacity:0;
+    }
+}
+
+/* Glow Animation for Heading */
+@keyframes glow {
+    from{
+        text-shadow: 
+            0 0 10px rgba(245,182,193,0.4),
+            0 0 20px rgba(255,105,135,0.2);
+    }
+    to{
+        text-shadow: 
+            0 0 20px rgba(255,182,193,0.9),
+            0 0 40px rgba(255,105,135,0.6);
+    }
+}
+
+/* Fade Animation */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media(max-width:768px){
+    h1{
+        font-size:2.5rem;
+    }
+    .love-text{
+        font-size:1.7rem;
+    }
+    .story{
+        font-size:11px;
+    }
+    .desc{
+        font-size:1.1rem;
+        margin-bottom: 30px;
+    }
+    
+    .gift-btn, .secondary-btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+}
+
+@media(max-width:480px){
+    h1{
+        font-size:2.1rem;
+    }
+    .love-text{
+        font-size:1.4rem;
+    }
+    
+    .button-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .gift-btn, .secondary-btn {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Hearts -->
+<div class="heart">❤</div>
+<div class="heart">❤</div>
+<div class="heart">❤</div>
+<div class="heart">❤</div>
+<div class="heart">❤</div>
+
+<div class="container">
+
+    <!-- Couple Animation Image -->
+    <div class="video-box">
+        <img src="tumblr_pt80nvCSe61uvtze4o3_500.webp" alt="animation">
+    </div>
+
+    <div class="story">A Story Written in the Stars</div>
+
+    <h1>Happy Anniversary</h1>
+
+    <div class="love-text">To My Love</div>
+
+    <div class="desc">
+        A journey through my heart, just for you...
+    </div>
+
+    <!-- Button Container with Stylish Buttons -->
+    <div class="button-container">
+        <button class="gift-btn" onclick="openGift()">OPEN MY GIFT ❤️</button>
+        <!-- Optional second button - agar chahe toh add karo, warna hata do -->
+        <button class="secondary-btn" onclick="openMemories()">OUR MEMORIES</button>
+    </div>
+
+</div>
+
+<script>
+function openGift(){
+    window.location.href = "2ndpage.html";
+}
+
+// Optional function for second button
+function openMemories(){
+    window.location.href = "3rdpage.html";
+}
+</script>
+
+</body>
+</html>

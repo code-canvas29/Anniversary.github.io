@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Soundtracks ❤️</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle, #2b0000, #140000);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #f5d0d6;
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            color: #ff8fa3;
+            font-size: 18px;
+            animation: floatUp 8s linear infinite;
+        }
+
+        .heart:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .heart:nth-child(2) {
+            left: 25%;
+            animation-delay: 3s;
+        }
+
+        .heart:nth-child(3) {
+            left: 50%;
+            animation-delay: 5s;
+        }
+
+        .heart:nth-child(4) {
+            left: 75%;
+            animation-delay: 2s;
+        }
+
+        .heart:nth-child(5) {
+            left: 90%;
+            animation-delay: 6s;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            padding: 20px;
+        }
+
+        /* Top Small Text */
+        .step {
+            font-size: 13px;
+            letter-spacing: 3px;
+            opacity: 0.7;
+            margin-bottom: 15px;
+        }
+
+        /* Main Heading */
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 40px;
+            color: #f3c6cc;
+        }
+
+        /* Cards Layout */
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            width: 220px;
+            height: 220px;
+            padding: 20px;
+            border-radius: 12px;
+            color: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+        }
+
+        /* Different Card Colors */
+        .card1 {
+            background: #a55b5b;
+        }
+
+        .card2 {
+            background: #4f8891;
+        }
+
+        .card3 {
+            background: #caa3a3;
+            color: #2b0000;
+        }
+
+        .song-title {
+            margin-top: 15px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Hide audio player controls but keep it functional */
+        audio {
+            display: none;
+        }
+
+        /* Play/Pause Indicator */
+        .card {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .card::after {
+            content: '🎵';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 20px;
+            opacity: 0.5;
+            transition: 0.3s;
+        }
+
+        .card:hover::after {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* Playing state indicator */
+        .card.playing {
+            box-shadow: 0 0 30px #ff8fa3;
+            border: 2px solid #ff8fa3;
+            animation: glow 1.5s infinite alternate;
+        }
+
+        .card.playing::after {
+            content: '🔊';
+            opacity: 1;
+            color: #ff8fa3;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 20px #ff8fa3;
+            }
+            to {
+                box-shadow: 0 0 40px #ff8fa3;
+            }
+        }
+
+        /* Button Container */
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        /* Stylish Button - Main Scrapbook Button */
+        .scrapbook-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            border: 2px solid #ff8fa3;
+            background: #ff8fa3;
+            color: #2b0000;
+            text-decoration: none;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            transition: 0.4s;
+            font-weight: 500;
+            box-shadow: 0 0 20px rgba(255, 143, 163, 0.5);
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .scrapbook-btn:hover {
+            background: transparent;
+            color: #ffd9e2;
+            transform: scale(1.08);
+            box-shadow: 0 0 30px #ff8fa3;
+        }
+
+        /* Secondary Button */
+        .secondary-btn {
+            display: inline-block;
+            padding: 15px 35px;
+            border: 2px solid #ff8fa3;
+            background: transparent;
+            color: #ffd9e2;
+            text-decoration: none;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            transition: 0.4s;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .secondary-btn:hover {
+            background: #ff8fa3;
+            color: #2b0000;
+            transform: scale(1.05);
+            box-shadow: 0 0 30px #ff8fa3;
+        }
+
+        /* Responsive */
+        @media(max-width:768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .card {
+                width: 90%;
+                max-width: 260px;
+            }
+
+            .scrapbook-btn,
+            .secondary-btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+        }
+
+        @media(max-width:480px) {
+            .button-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .scrapbook-btn,
+            .secondary-btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Hearts -->
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+
+    <div class="container">
+
+        <div class="step">Step 1: Set the Atmosphere</div>
+
+        <h1>The Soundtracks That Remind's me of us</h1>
+
+        <div class="cards">
+            <div class="card card1" onclick="toggleAudio('audio1', this)">
+                <p>
+                    Even in my worst days,
+                    your love makes everything feel lighter
+                    and more beautiful.
+                </p>
+                <div class="song-title">At My Worst 💖</div>
+                <audio id="audio1" src="Dekha_Hazaro_Dafaa___Rustom___Akshay_Kumar___Ileana_D_cruz___Arijit_Singh_,_Palak_M__Jeet_Gannguli(128k).mp3" type="audio/mpeg"></audio>
+            </div>
+
+            <div class="card card2" onclick="toggleAudio('audio2', this)">
+                <p>
+                    You are perfect to me,
+                    just the way you are,
+                    and always will be.
+                </p>
+                <div class="song-title">Perfect 🎶</div>
+                <audio id="audio2" src="Jitni dafa song.mp3.mpeg" type="audio/mpeg"></audio>
+            </div>
+
+            <div class="card card3" onclick="toggleAudio('audio3', this)">
+                <p>
+                    I found love when I found you,
+                    and my heart chose you forever.
+                </p>
+                <div class="song-title">Until I Found You ❤️</div>
+                <audio id="audio3" src="Lo safar.mp3.mpeg" type="audio/mpeg"></audio>
+            </div>
+        </div>
+
+        <!-- Button Container with Stylish Buttons -->
+        <div class="button-container">
+            <button class="scrapbook-btn" onclick="openScrapbook()">VIEW OUR SCRAPBOOK ❤️</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Track currently playing audio
+        let currentlyPlaying = null;
+        let currentCard = null;
+
+        function toggleAudio(audioId, cardElement) {
+            // Get the audio element
+            const audio = document.getElementById(audioId);
+
+            // Check if same card is clicked
+            if (currentlyPlaying === audio) {
+                // Same card - toggle play/pause
+                if (audio.paused) {
+                    audio.play();
+                    cardElement.classList.add('playing');
+                } else {
+                    audio.pause();
+                    cardElement.classList.remove('playing');
+                    currentlyPlaying = null;
+                    currentCard = null;
+                }
+            } else {
+                // Different card - stop previous, play new
+                if (currentlyPlaying) {
+                    currentlyPlaying.pause();
+                    currentlyPlaying.currentTime = 0; // Reset to start
+                    if (currentCard) {
+                        currentCard.classList.remove('playing');
+                    }
+                }
+
+                // Play new audio
+                audio.play();
+                cardElement.classList.add('playing');
+                currentlyPlaying = audio;
+                currentCard = cardElement;
+            }
+        }
+
+        function openScrapbook() {
+            window.location.href = "3rdpage.html";
+        }
+
+        // Optional: Stop all audio when page unloads (just good practice)
+        window.addEventListener('beforeunload', function() {
+            if (currentlyPlaying) {
+                currentlyPlaying.pause();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

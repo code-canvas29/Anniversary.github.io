@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Love Quiz ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle, #2b0000, #140000);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #f5d0d6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 1.5s ease;
+        }
+
+        /* Step Text */
+        .step {
+            font-size: 14px;
+            letter-spacing: 4px;
+            opacity: 0.7;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            color: #e8b4c4;
+        }
+
+        /* Main Heading */
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #f3c6cc;
+            text-shadow: 0 0 20px rgba(255, 143, 163, 0.3);
+            line-height: 1.3;
+        }
+
+        /* Question Box */
+        .question-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid #ff8fa3;
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 50px rgba(255, 143, 163, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .question {
+            font-size: 1.8rem;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 30px;
+            color: #ffd9e2;
+        }
+
+        /* Options Container */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* Option Buttons */
+        .option-btn {
+            padding: 18px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #ff8fa3;
+            border-radius: 60px;
+            color: #f5d0d6;
+            font-size: 1.3rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 1px;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 143, 163, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .option-btn:hover::before {
+            left: 100%;
+        }
+
+        .option-btn:hover {
+            transform: translateX(10px);
+            background: rgba(255, 143, 163, 0.2);
+            border-color: #ff8fa3;
+            box-shadow: 0 5px 20px rgba(255, 143, 163, 0.3);
+        }
+
+        .option-btn.correct {
+            background: rgba(255, 143, 163, 0.3);
+            border-color: #ff8fa3;
+            box-shadow: 0 0 30px rgba(255, 143, 163, 0.5);
+        }
+
+        .option-btn.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* Try Again Message */
+        .try-again {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-left: 5px solid #ff8fa3;
+            padding: 20px 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .try-again.hidden {
+            display: none;
+        }
+
+        .heart-icon {
+            font-size: 2rem;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .try-again-text {
+            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            color: #ffd9e2;
+            letter-spacing: 2px;
+        }
+
+        .try-again-text span {
+            color: #ff8fa3;
+            font-weight: bold;
+        }
+
+        /* Continue Button (Next Page) */
+        .continue-btn {
+            display: inline-block;
+            padding: 18px 45px;
+            border: 2px solid #ff8fa3;
+            background: #ff8fa3;
+            color: #2b0000;
+            text-decoration: none;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            border-radius: 50px;
+            transition: 0.4s;
+            font-weight: 600;
+            box-shadow: 0 0 25px rgba(255, 143, 163, 0.6);
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            margin-top: 20px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .continue-btn:hover {
+            background: transparent;
+            color: #ffd9e2;
+            transform: scale(1.05);
+            box-shadow: 0 0 40px #ff8fa3;
+        }
+
+        .continue-btn.hidden {
+            display: none;
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            color: #ff8fa3;
+            font-size: 18px;
+            animation: floatUp 8s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart:nth-child(2) { left: 25%; animation-delay: 3s; }
+        .heart:nth-child(3) { left: 50%; animation-delay: 5s; }
+        .heart:nth-child(4) { left: 75%; animation-delay: 2s; }
+        .heart:nth-child(5) { left: 90%; animation-delay: 6s; }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Shake Animation for Wrong Answers */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .question {
+                font-size: 1.5rem;
+            }
+
+            .option-btn {
+                padding: 15px 20px;
+                font-size: 1.1rem;
+            }
+
+            .try-again-text {
+                font-size: 1.2rem;
+            }
+
+            .continue-btn {
+                padding: 15px 35px;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .question-box {
+                padding: 30px 20px;
+            }
+
+            .question {
+                font-size: 1.3rem;
+            }
+
+            .option-btn {
+                padding: 12px 18px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Hearts -->
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+
+    <div class="container">
+        <div class="step">Step IV: The Love Quiz</div>
+        
+        <h1>How Well Do You Know<br>My Love For You?</h1>
+
+        <div class="question-box">
+            <div class="question">
+                What is my absolute favorite<br>thing about you?
+            </div>
+
+            <div class="options">
+                <!-- Option 1 - Wrong Answer (Your Smile) -->
+                <button class="option-btn" onclick="checkAnswer(this, 'wrong')">
+                    Your Smile
+                </button>
+
+                <!-- Option 2 - Wrong Answer (Your Heart) -->
+                <button class="option-btn" onclick="checkAnswer(this, 'wrong')">
+                    Your Heart
+                </button>
+
+                <!-- Option 3 - Wrong Answer (Everything) -->
+                <button class="option-btn" onclick="checkAnswer(this, 'wrong')">
+                    Your Everything
+                </button>
+
+                <!-- Option 4 - Correct Answer (Your Kindness) -->
+                <button class="option-btn" onclick="checkAnswer(this, 'correct')">
+                    Your Kindness
+                </button>
+            </div>
+
+            <!-- Try Again Message (Hidden by default) -->
+            <div id="tryAgain" class="try-again hidden">
+                <div class="heart-icon">❤️</div>
+                <div class="try-again-text">
+                    Try again, <span>Love!</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Continue Button (Hidden by default) -->
+        <button id="continueBtn" class="continue-btn hidden" onclick="goToNextPage()">
+            CONTINUE OUR JOURNEY ❤️
+        </button>
+    </div>
+
+    <script>
+        // Track if correct answer has been selected
+        let correctAnswerSelected = false;
+
+        function checkAnswer(button, type) {
+            // If correct answer already selected, don't do anything
+            if (correctAnswerSelected) return;
+
+            if (type === 'correct') {
+                // Correct answer selected
+                button.classList.add('correct');
+                correctAnswerSelected = true;
+                
+                // Hide try again message if visible
+                document.getElementById('tryAgain').classList.add('hidden');
+                
+                // Show continue button
+                document.getElementById('continueBtn').classList.remove('hidden');
+                
+                // Disable all options after correct answer
+                document.querySelectorAll('.option-btn').forEach(btn => {
+                    btn.style.pointerEvents = 'none';
+                    btn.classList.add('disabled');
+                });
+                
+                // Auto-scroll to show the continue button
+                setTimeout(() => {
+                    document.getElementById('continueBtn').scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                }, 100);
+            } else {
+                // Wrong answer - show try again message
+                document.getElementById('tryAgain').classList.remove('hidden');
+                
+                // Add shake animation to wrong answer
+                button.classList.add('shake');
+                setTimeout(() => {
+                    button.classList.remove('shake');
+                }, 500);
+                
+                // Auto-scroll to show the try again message
+                setTimeout(() => {
+                    document.getElementById('tryAgain').scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                }, 100);
+            }
+        }
+
+        function goToNextPage() {
+            // Open the surprise page
+            window.location.href = "Surprise.html"; // This will open the page you showed in image
+        }
+    </script>
+</body>
+</html>
